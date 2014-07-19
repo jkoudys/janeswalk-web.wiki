@@ -8,6 +8,14 @@ Also following in concrete5's footsteps, we use the [AirBNB coding standards for
 
 For Strings longer than 80 char which are concatenated, we're using uglifyjs for minification already, which automatically changes `'foo' + 'bar'` into `'foobar'` already, so there's no performance consideration here.
 
+### Globals
+
 The easiest violation to make, based on this being a CMS, is the implicit global variable declaration. Scripts are often included from block PHP simply to push up json to the JanesWalk object. Make sure to explicitly set this as a property of `window`.
 
+### Indentation
+
 AirBNB uses a 2-space indentation; I personally prefer this, but PSR-2 uses a 4-space indent, as does jslint, so js files MAY USE a 4-space indent. Above all else, it's most important that the indentation be consistent throughout one file.
+
+### Naming Conventions
+
+We're using a simple `extend.js`'s `Class` class for declaring classes. While it may appear with object syntax, PascalCase MUST be used for declaring such classes, not camelCase as suggested. 
