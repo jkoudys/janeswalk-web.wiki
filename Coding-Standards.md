@@ -7,6 +7,22 @@ Jane's Walk is built on the [concrete5 CMS](http://concrete5.org), which include
 
 While only a proposed standard, so we can't follow it religiously, the PSR-5 outlined here gives the rule-of-thumb approach to [PHPDoc syntax](https://github.com/phpDocumentor/fig-standards/blob/master/proposed/phpdoc.md).
 
+### Unset / empty returns
+
+When a return value is intended to be functionally empty or unset, a `null` value MUST be returned from the function (either explicitly or implicitly), not a `false`, `0`, `''`, etc. This is based on the requirements set in Facebook's hacklang, which specifies a type hint prefix `?` to indicate that a value is optionally null. For consistency and potential migration to hack, `null` should always be used to indicate that something is not set. Any empty array/stdclass is appropriate to indicate successful lookup which simply did not retrieve any results, e.g.:
+
+```
+function getFullName()
+{
+    if ($this->firstName || $this->lastName) {
+        return trim($this->firstName . $this->lastName);
+    } else {
+        // bad - the name isn't "untrue", it doesn't exist
+        return false;
+    }
+}
+```
+
 ## ECMAScript (JavaScript)
 Also following in concrete5's footsteps, we use the [AirBNB coding standards for JavaScript](https://github.com/airbnb/javascript). I've found their style doc to be very logical; unlike PHP, many of these decisions are based on the JSPerf results for various approaches (and share my love of Array.prototype.slice), and they keep up-to-date based on browser compatibility.
 
