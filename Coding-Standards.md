@@ -26,7 +26,7 @@ function getFullName()
 ## ECMAScript (JavaScript)
 Also following in concrete5's footsteps, we use the [AirBNB coding standards for JavaScript](https://github.com/airbnb/javascript). I've found their style doc to be very logical; unlike PHP, many of these decisions are based on the JSPerf results for various approaches (and share my love of Array.prototype.slice), and they keep up-to-date based on browser compatibility.
 
-For Strings longer than 80 char which are concatenated, we're using uglifyjs for minification already, which automatically changes `'foo' + 'bar'` into `'foobar'` already, so there's no performance consideration here.
+For Strings longer than 80 char which are concatenated, we're already using uglifyjs for minification, which automatically changes `'foo' + 'bar'` into `'foobar'`, so there's no performance consideration here.
 
 ### Globals
 
