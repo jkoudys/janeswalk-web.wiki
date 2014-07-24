@@ -9,7 +9,7 @@ While only a proposed standard, so we can't follow it religiously, the PSR-5 out
 
 ### Unset / empty returns
 
-When a return value is intended to be functionally empty or unset, a `null` value MUST be returned from the function (either explicitly or implicitly), not a `false`, `0`, `''`, etc. This is based on the requirements set in Facebook's hacklang, which specifies a type hint prefix `?` to indicate that a value is optionally null. For consistency and potential migration to hack, `null` should always be used to indicate that something is not set. Any empty array/stdclass is appropriate to indicate successful lookup which simply did not retrieve any results, e.g.:
+When a return value is intended to be functionally empty or unset, a `null` value MUST be returned from the function (either explicitly or implicitly), not a `false`, `0`, `''`, etc. This is based on the requirements set in Facebook's hacklang, which specifies a type hint prefix `?` to indicate that a value is optionally null. For consistency and potential migration to hack, `null` should always be used to indicate that something is not set.
 
 ```
 function getFullName()
