@@ -66,7 +66,7 @@ We're using a simple `extend.js`'s `Class` class for declaring classes. While it
 
 Use [Google's CSS coding style](https://google-styleguide.googlecode.com/svn/trunk/htmlcssguide.xml).
 
-For LESS, this site makes liberal use of Twitter Bootstrap, but it's developers have worked very hard to avoid all that backwards layout-inside-your-semantic-HTML type of enormous class-lists that grid layouts often encourage. The only acceptable use of Bootstrap classes defining layout is if they're inserted by a javascript function. PHP-generated HTML must never include these.
+For LESS, this site makes liberal use of Twitter Bootstrap, but we have worked very hard to avoid all that backwards layout-inside-your-semantic-HTML type of enormous class-lists that grid layouts often encourage. The only acceptable use of Bootstrap classes defining layout is if they're inserted by a javascript function. PHP-generated HTML must never include these.
 
 ### Examples
 
@@ -115,3 +115,5 @@ It's especially useful for removing absurdly redundant, meaningless semantics th
 This style is especially important, possibly the most important in this guide, since it not only makes the code much more maintainable by keeping semantics and layout separate, but improves functionality. Especially in a CMS like concrete5, it's important that blocks render HTML that can be used in many places. While block templates may be used (and they're great), templates should be used explicitly for controlling which data the block displays.
 
 Before making use of Bootstrap LESS mixins + `:extend`s, there was some pretty ugly code that would do things like `class="col-md-<?= $fullPage ? 3 : 4 ?>"`, which is ugly, clunky, and fragile. By not putting semantics in the HTML and layout in the CSS, both layout and semantics ended up bleeding into the PHP, and even the c5 user's configuration (if they had to choose different templates based on minor layout requirements). A wise application of LESS with Bootstrap should let you, for example, drop a blog entry list into any area on any page, and have it look good without needing any extra work.
+
+By not requiring blocks to render with different HTML for different layouts, we can also improve performance via block caching. The same block could be cached and displayed on two entirely different pages with completely different layouts, something not possible with grid-layout classes.
