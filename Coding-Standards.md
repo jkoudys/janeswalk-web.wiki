@@ -23,6 +23,28 @@ function getFullName()
 }
 ```
 
+### Named Parameters / Multiple Returns
+
+Use array shorthand wherever possible for both. It's expected in PHP, and quite readable. Take care to properly PHPDoc the input array and return. Use `list` to assign return vars.
+
+e.g.
+```
+/**
+ * @param Array $user
+ *              $user['first-name'] User's first name
+ *              $user['last-name']  User's last name
+ *              $user['role']       User's role
+ * @return Array [full-name, title]
+function fullName($user)
+{
+    $full-name = trim($user['first-name'] . ' ' . $user['last-name']);
+    $title = ($user['role'] === 'admin') ? 'Administrator' : 'Walk Leader';
+    return [$full-name, $title];
+}
+
+list($name, $title) = fullName($myUser);
+```
+
 ## ECMAScript (JavaScript)
 Also following in concrete5's footsteps, we use the [AirBNB coding standards for JavaScript](https://github.com/airbnb/javascript). I've found their style doc to be very logical; unlike PHP, many of these decisions are based on the JSPerf results for various approaches (and share my love of Array.prototype.slice), and they keep up-to-date based on browser compatibility.
 
@@ -39,3 +61,57 @@ AirBNB uses a 2-space indentation; I personally prefer this, but PSR-2 uses a 4-
 ### Naming Conventions
 
 We're using a simple `extend.js`'s `Class` class for declaring classes. While it may appear with object syntax, PascalCase MUST be used for declaring such classes, not camelCase as suggested. 
+
+## CSS / LESS
+
+Use [Google's CSS coding style](https://google-styleguide.googlecode.com/svn/trunk/htmlcssguide.xml).
+
+For LESS, this site makes liberal use of Twitter Bootstrap, but it's developers have worked very hard to avoid all that backwards layout-inside-your-semantic-HTML type of enormous class-lists that grid layouts often encourage. The only acceptable use of Bootstrap classes defining layout is if they're inserted by a javascript function. PHP-generated HTML must never include these.
+
+### Examples
+
+Instead of:
+
+```
+<ul id="reviews">
+  <li class="col-md-4">This walk was great!</div>
+</ul>
+```
+
+Use a LESS mixin:
+
+```
+<ul id="reviews">
+  <li>This walk was great!</li>
+</ul>
+
+#reviews {
+  li {
+    .make-md-column(4);
+  }
+}
+```
+
+It's especially useful for removing absurdly redundant, meaningless semantics that just name an existing element, e.g. `.nav` or `.table` classes. Simply use the LESS `:extend` pseudoclass instead.
+
+```
+<section id="foo">
+  <table class="table"><!-- Silly -->
+  </table>
+</section>
+
+<section id="foo">
+  <table><!-- Good -->
+  </table>
+</section>
+
+#foo {
+  table:extend(.table) {}
+}
+```
+
+### Advantages
+
+This style is especially important, possibly the most important in this guide, since it not only makes the code much more maintainable by keeping semantics and layout separate, but improves functionality. Especially in a CMS like concrete5, it's important that blocks render HTML that can be used in many places. While block templates may be used (and they're great), templates should be used explicitly for controlling which data the block displays.
+
+Before making use of Bootstrap LESS mixins + `:extend`s, there was some pretty ugly code that would do things like `class="col-md-<?= $fullPage ? 3 : 4 ?>"`, which is ugly, clunky, and fragile. By not putting semantics in the HTML and layout in the CSS, both layout and semantics ended up bleeding into the PHP, and even the c5 user's configuration (if they had to choose different templates based on minor layout requirements). A wise application of LESS with Bootstrap should let you, for example, drop a blog entry list into any area on any page, and have it look good without needing any extra work.
