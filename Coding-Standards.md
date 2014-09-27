@@ -3,6 +3,21 @@ Jane's Walk follows the accepted standards outlined by the PHP Framework Interop
 
 Jane's Walk is built on the [concrete5 CMS](http://concrete5.org), which includes symfony2, doctrine, zend, and composer -- all member projects of php-fig. For consistency in style (especially namespacing), it makes sense for Jane's Walk to adopt the same standards. The PSRs also are (in this writer's opinion) simpler and more modern than the more popular Pear style guide, and while perhaps not as comprehensive are more nicely written and easier to understand. It focuses more prominently on things like namespace, use, implements, etc.
 
+### String Literals and Concatenation
+
+For consistency, strings should be represented using single quotes (`'`) when possible. The main exception is when escape characters are needed, though it's preferred to concatenate them from outside the string literal. Double quotes may perform variable name expansion, which we'd like to avoid as the syntax can be confused with many of the templating engines that may be used. XSLT, XHP, and Twig all give special meaning to `{}` inside of the template, so we'd like to avoid having the same character packed together with 3 different meanings depending on its context.
+
+Consider also using the translation functions in any strings added. The only downside is that it's another string for our translations team to translate, so if you're not 100% sure that it will never need to be translated, just wrap it in a `t()`.
+
+This is only marked as a should, so use your judgement. If there's a case for double quotes, use them, just make single quotes and concatenation operators your default approach.
+
+```
+<h1><?= 'Hello ' . $first-name ', and welcome to Jane\'s Walk!' ?></h1><!-- Good -->
+<h1><?= t('Hello %s, and welcome to Jane\'s Walk!', $first-name) ?></h1><!-- Best -->
+
+<h1><?= "Hello {$first-name}, and welcome to Jane's Walk!" ?></h1><!-- Worst -->
+```
+
 ### PHPDoc
 
 While only a proposed standard, so we can't follow it religiously, the PSR-5 outlined here gives the rule-of-thumb approach to [PHPDoc syntax](https://github.com/phpDocumentor/fig-standards/blob/master/proposed/phpdoc.md).
