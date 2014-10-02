@@ -40,7 +40,7 @@ function getFullName()
 
 ### Named Parameters / Multiple Returns
 
-Use array shorthand wherever possible for both. It's expected in PHP, and quite readable. Take care to properly PHPDoc the input array and return. Use `list` to assign return vars.
+Use array shorthand wherever possible for both. It's expected in PHP, and quite readable. Take care to properly PHPDoc the input array and return. Use `list` to assign return vars. If you wish to ignore certain return variables in your `list()`, follow the convention of other languages with an underscore var `$_`.
 
 e.g.
 ```
@@ -58,6 +58,7 @@ function fullName($user)
 }
 
 list($name, $title) = fullName($myUser);
+list($_, $title) = fullName($otherUser); // We only want to get their title.
 ```
 
 ## ECMAScript (JavaScript)
