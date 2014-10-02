@@ -7,15 +7,17 @@ Jane's Walk is built on the [concrete5 CMS](http://concrete5.org), which include
 
 For consistency, strings should be represented using single quotes (`'`) when possible. The main exception is when escape characters are needed, though it's preferred to concatenate them from outside the string literal. Double quotes may perform variable name expansion, which we'd like to avoid as the syntax can be confused with many of the templating engines that may be used. XSLT, XHP, and Twig all give special meaning to `{}` inside of the template, so we'd like to avoid having the same character packed together with 3 different meanings depending on its context.
 
-Consider also using the translation functions in any strings added. The only downside is that it's another string for our translations team to translate, so if you're not 100% sure that it will never need to be translated, just wrap it in a `t()`.
+If a string is being displayed to the end user directly, use [translation functions](http://www.concrete5.org/documentation/how-tos/developers/internationalization-and-the-t-functions-family/), unless you're 100% certain that string will never need to be translated (e.g. it's a string displayed only in English-language contexts, the string is someone's name, etc.).
 
-This is only marked as a should, so use your judgement. If there's a case for double quotes, use them, just make single quotes and concatenation operators your default approach.
+If `echo`ing out a string, commas `,` are an accepted alternative to concatenation `.`. Commas stream the string out directly, which can avoid building new strings in-memory. However, this should only be done to separate variables, as the PHP engine will interpret concatenated string literals as one long literal, but does not optimize for commas. e.g. `'Hello ', $name` makes sense, but `'Hello ', 'Denise'` does not; `'Hello ' . 'Denise'` is correct.
 
 ```
-<h1><?= 'Hello ' . $first-name ', and welcome to Jane\'s Walk!' ?></h1><!-- Good -->
-<h1><?= t('Hello %s, and welcome to Jane\'s Walk!', $first-name) ?></h1><!-- Best -->
-
-<h1><?= "Hello {$first-name}, and welcome to Jane's Walk!" ?></h1><!-- Worst -->
+<?php
+$full-name = "${first-name} ${last-name}"; // Bad
+$full-name = $first-name . ' ' . $last-name; // Good
+?>
+<h1><?= 'Hello ', $full-name, ', and welcome to Jane\'s Walk!' ?></h1><!-- Okay -->
+<h1><?= t('Hello %s, and welcome to Jane\'s Walk!', $full-name) ?></h1><!-- Best -->
 ```
 
 ### PHPDoc
