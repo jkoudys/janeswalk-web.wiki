@@ -118,10 +118,14 @@ Arrays should always be used to refer to a group organized by sequence, and obje
 
 ```
 {
-  // A route is defined by the points on the route being in order, and its index has no other meaning (e.g. the 4th point doesn't remain identified by 4 if moved to the end), so use an Array
+  // A route is defined by the points on the route being in order, and its
+  // index has no other meaning (e.g. the 4th point doesn't remain
+  // identified by 4 if moved to the end), so use an Array
   "routePoints": [{"lat": 41.123, "lng": -72.456}, {"lat": 42.345, "lng": -72.457}],
 
-  // A country is a concrete5 page, so it's uniquely identified by its ID, which has no relationship with where other country pages exist in order around it, so use an Object
+  // A country is a concrete5 page, so it's uniquely identified by its ID,
+  // which has no relationship with where other country pages exist in order
+  // around it, so use an Object
   "countries": {"12": {"name": "Canada"}, "54": {"name": "Japan"}, "51": {"name": "Israel"}}
 }
 ```
