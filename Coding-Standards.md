@@ -74,11 +74,57 @@ The easiest violation to make, based on this being a CMS, is the implicit global
 
 ### Indentation
 
-AirBNB uses a 2-space indentation; I personally prefer this, but PSR-2 uses a 4-space indent, as does jslint, so js files MAY USE a 4-space indent. Above all else, it's most important that the indentation be consistent throughout one file.
+AirBNB uses a 2-space indentation; I personally prefer this, but PSR-2 uses a 4-space indent, as does jslint, so js files MAY USE a 4-space indent, though 2-spaces are preferred. Above all else, it's most important that the indentation be consistent throughout one file.
 
 ### Naming Conventions
 
 We're using a simple `extend.js`'s `Class` class for declaring classes. While it may appear with object syntax, PascalCase MUST be used for declaring such classes, not camelCase as suggested. 
+
+### JSX and React
+
+React is now being used for client-side templating. All source files must be transpiled from JSX to JS on the server-side before deploying. In order to integrate nicely with concrete5, root components of a `React.render()` shall be initialized with properties typically passed from the `window.JanesWalk` global object.
+
+## JSON
+
+Use [Google's JSON coding style](https://google-styleguide.googlecode.com/svn/trunk/jsoncstyleguide.xml). JSON will most often be generated server-side by `json_encode()`ing PHP arrays. 
+
+### Examples
+
+Use camelCase for property names
+
+```
+{
+  // Bad
+  "first-name": "Joshua",
+  "last_name": "Koudys",
+
+  // Good
+  "jobTitle": "programmer"
+}
+```
+
+Links are "uri"s, most objects have "name"s, objects have an `Integer` "id" if they refer to a file/page/user in concrete5 (and never if it's the top-level object, as that's a reserved property).
+
+```
+{
+  // Bad
+  "walk": {"id": "walk-number-123", "href": "http://janeswalk.org/mywalk", "title": "My Walk"},
+  // Good
+  "walk": {"id": 123, "uri": "http://janeswalk.org/mywalk", "name": "My Walk"}
+}
+```
+
+Arrays should always be used to refer to a group organized by sequence, and objects with number properties specifically when order is not important, but the number uniquely identifies its object.
+
+```
+{
+  // A route is defined by the points on the route being in order, and its index has no other meaning (e.g. the 4th point doesn't remain identified by 4 if moved to the end), so use an Array
+  "routePoints": [{"lat": 41.123, "lng": -72.456}, {"lat": 42.345, "lng": -72.457}],
+
+  // A country is a concrete5 page, so it's uniquely identified by its ID, which has no relationship with where other country pages exist in order around it, so use an Object
+  "countries": {"12": {"name": "Canada"}, "54": {"name": "Japan"}, "51": {"name": "Israel"}}
+}
+```
 
 ## CSS / LESS
 
