@@ -86,7 +86,7 @@ React is now being used for client-side templating. All source files must be tra
 
 ## JSON
 
-Use [Google's JSON coding style](https://google-styleguide.googlecode.com/svn/trunk/jsoncstyleguide.xml). JSON will most often be generated server-side by `json_encode()`ing PHP arrays. 
+Use [Google's JSON coding style](https://google-styleguide.googlecode.com/svn/trunk/jsoncstyleguide.xml). Their style guide is good, though most of the examples seem to be fairly abstract. For more concrete examples, [schema.org](http://schema.org/Thing) is a good resource. JSON will most often be generated server-side by `json_encode()`ing PHP arrays. 
 
 ### Examples
 
@@ -103,14 +103,14 @@ Use camelCase for property names
 }
 ```
 
-Links are "uri"s, most objects have "name"s, objects have an `Integer` "id" if they refer to a file/page/user in concrete5 (and never if it's the top-level object, as that's a reserved property).
+Links are "url"s, most objects have "name"s, objects have an `Integer` "id" if they refer to a file/page/user in concrete5 (and never if it's the top-level object, as that's a reserved property). We had previously used "uri" for links, however "url" is preferred by schema.org, and since that property is really defining something which would be applicable as a web-link (e.g. an href) "url" is a better fit.
 
 ```
 {
   // Bad
   "walk": {"id": "walk-number-123", "href": "http://janeswalk.org/mywalk", "title": "My Walk"},
   // Good
-  "walk": {"id": 123, "uri": "http://janeswalk.org/mywalk", "name": "My Walk"}
+  "walk": {"id": 123, "url": "http://janeswalk.org/mywalk", "name": "My Walk"}
 }
 ```
 
