@@ -76,13 +76,36 @@ The easiest violation to make, based on this being a CMS, is the implicit global
 
 AirBNB uses a 2-space indentation; I personally prefer this, but PSR-2 uses a 4-space indent, as does jslint, so js files MAY USE a 4-space indent, though 2-spaces are preferred. Above all else, it's most important that the indentation be consistent throughout one file.
 
-### Naming Conventions
+### Strict Mode
 
-We're using a simple `extend.js`'s `Class` class for declaring classes. While it may appear with object syntax, PascalCase MUST be used for declaring such classes, not camelCase as suggested. 
+`'use strict'` shall be placed at the top of all new files. As we follow the CommonJS standard, this implies that only the file you're working on will be set to strict mode. While you may wish to add `'use 'strict'` on existing files, do not do so unless you can thoroughly test said file. Going through and automatically putting every single file in strict mode is bound to cause more harm than good.
 
 ### JSX and React
 
-React is now being used for client-side templating. All source files must be transpiled from JSX to JS on the server-side before deploying. In order to integrate nicely with concrete5, root components of a `React.render()` shall be initialized with properties typically passed from the `window.JanesWalk` global object.
+React is now being used for client-side templating. All source files must be transpiled from JSX to JS on the server-side before deploying. In order to integrate nicely with concrete5, root components of a `React.render()` shall be initialized with properties typically passed from the `window.JanesWalk` global object. Load these attributes from the router code, so that they can be referenced as a React class property, rather than referencing them directly from the global object.
+
+e.g.
+```
+// Bad
+var MyClass = React.createClass({
+  render: function() {
+    return <h1>Welcome to {window.JanesWalk.city.name}</h1>;
+  }
+});
+
+// Good:
+// from the router:
+React.render(<MyClass city={window.JanesWalk.city} />, document.body);
+
+// In the class definition:
+var MyClass = React.createClass({
+  render: function() {
+    return <h1>Welcome to {this.props.city.name}!</h1>;
+  }
+});
+```
+
+In the above example, you'll see how this gives us a one-way data binding from the router into our class, rather than relying on a global object. The `window.JanesWalk` object exists only so that we can pass back data from a concrete5 view, but none of the React views should be aware of its existence. We may want to drop `window.JanesWalk` completely in the future, or create other views which load those data from ajax requests to service endpoints. This will all become much more important after moving to c5.7.
 
 ## JSON
 
