@@ -1,11 +1,11 @@
 ## PHP
 Jane's Walk follows the accepted standards outlined by the PHP Framework Interop Group in their [PSR guidelines](http://www.php-fig.org/psr/).
 
-Jane's Walk is built on the [concrete5 CMS](http://concrete5.org), which includes symfony2, doctrine, zend, and composer -- all member projects of php-fig. For consistency in style (especially namespacing), it makes sense for Jane's Walk to adopt the same standards. The PSRs also are (in this writer's opinion) simpler and more modern than the more popular Pear style guide, and while perhaps not as comprehensive are more nicely written and easier to understand. It focuses more prominently on things like namespace, use, implements, etc.
+Jane's Walk is built on the [concrete5 CMS](http://concrete5.org), which includes symfony2, doctrine, zend, and composer -- all member projects of php-fig. For consistency in style (especially namespacing), it makes sense for Jane's Walk to adopt the same standards. The PSRs also are (in this writer's opinion) simpler and more modern than the more popular Pear style guide, and while perhaps not as comprehensive, are nicely written and easier to understand. It focuses more prominently on newer syntax like namespace, implements, etc.
 
 ### String Literals and Concatenation
 
-For consistency, strings should be represented using single quotes (`'`) when possible. The main exception is when escape characters are needed, though it's preferred to concatenate them from outside the string literal. Double quotes may perform variable name expansion, which we'd like to avoid as the syntax can be confused with many of the templating engines that may be used. XSLT, XHP, and Twig all give special meaning to `{}` inside of the template, so we'd like to avoid having the same character packed together with 3 different meanings depending on its context.
+For consistency, strings should be represented using single quotes (`'`) when possible. The main exception is when escape characters are needed, though it's preferred to concatenate them from outside the string literal. Double quotes may perform variable name expansion, which we'd like to avoid as the syntax can be confused with many of the templating engines that may be used. XSLT, json, XHP, Twig, React, and many other templating languages all give special meaning to `{}`, so we'd like to avoid having the same character packed together with 3 different meanings depending on its context.
 
 If a string is being displayed to the end user directly, use [translation functions](http://www.concrete5.org/documentation/how-tos/developers/internationalization-and-the-t-functions-family/), unless you're 100% certain that string will never need to be translated (e.g. it's a string displayed only in English-language contexts, the string is someone's name, etc.).
 
@@ -32,7 +32,7 @@ When a return value is intended to be functionally empty or unset, a `null` valu
 function getFullName()
 {
     if ($this->firstName || $this->lastName) {
-        return trim($this->firstName . $this->lastName);
+        return trim($this->firstName . ' ' . $this->lastName);
     } else {
         // bad - the name isn't "untrue", it doesn't exist
         return false;
@@ -52,6 +52,7 @@ e.g.
  *              $user['last-name']  User's last name
  *              $user['role']       User's role
  * @return Array [full-name, title]
+ */
 function fullName($user)
 {
     $full-name = trim($user['first-name'] . ' ' . $user['last-name']);
