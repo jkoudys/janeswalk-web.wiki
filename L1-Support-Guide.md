@@ -1,5 +1,5 @@
 # Opening Issues
-If you're unable to provide a good solution as a site admin, then a code change may be required. To describe a change that development needs to implement, open an issue.
+If you're unable to provide a good solution as a site admin, then a code change may be required. To describe a change that development needs to implement, there must be an open issue. First, search the existing issues to see if one exists. If not, open a new one.
 
 Issue descriptions should not be personal - e.g. don't say "Hi Josh", "Denise reported", etc. Instead, describe current behaviour, and what your preferred behaviour would be.
 
