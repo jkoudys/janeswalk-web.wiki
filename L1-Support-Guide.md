@@ -7,4 +7,8 @@ When opening a new issue, make sure to include the following information:
     * If Internet Explorer, try to get the version number as well
 * The exact steps taken to reproduce the issue
 * Steps you took to try and resolve the issue already
-* Screenshots where applicable
+
+Where applicable, also include:
+* Screenshots
+* Language used for page
+* Timezone
