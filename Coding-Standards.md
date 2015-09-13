@@ -5,19 +5,84 @@ Jane's Walk is built on the [concrete5 CMS](http://concrete5.org), which include
 
 ### String Literals and Concatenation
 
-For consistency, strings should be represented using single quotes (`'`) when possible. The main exception is when escape characters are needed, though it's preferred to concatenate them from outside the string literal. Double quotes may perform variable name expansion, which we'd like to avoid as the syntax can be confused with many of the templating engines that may be used. XSLT, json, XHP, Twig, React, and many other templating languages all give special meaning to `{}`, so we'd like to avoid having the same character packed together with 3 different meanings depending on its context.
+For consistency, strings should be represented using single quotes (`'`) when meant to represent literals. The main exception is when escape characters are needed, though it's preferred to concatenate them from outside the string literal. Double quotes (and heredoc) have special behaviour for substituting variables, so using them implies "template strings". In other words, since double-quotes can substitute strings, when another developer reads double quotes they might look for variables inside, so don't use them unless there's something to find.
+
+For double-quoted strings and heredoc, try to use curly-braces around variables. You MAY use variables without curly-braces if the implementation is trivial, but they're always a nice-to-read and should prevent future updates from accidentally breaking your templates. Curly braces must surround the `$`.
 
 If a string is being displayed to the end user directly, use [translation functions](http://www.concrete5.org/documentation/how-tos/developers/internationalization-and-the-t-functions-family/), unless you're 100% certain that string will never need to be translated (e.g. it's a string displayed only in English-language contexts, the string is someone's name, etc.).
 
 If `echo`ing out a string, commas `,` are an accepted alternative to concatenation `.`. Commas stream the string out directly, which can avoid building new strings in-memory. However, this should only be done to separate variables, as the PHP engine will interpret concatenated string literals as one long literal, but does not optimize for commas. e.g. `'Hello ', $name` makes sense, but `'Hello ', 'Denise'` does not; `'Hello ' . 'Denise'` is correct.
 
-```
+```php
 <?php
-$full-name = "${first-name} ${last-name}"; // Bad
-$full-name = $first-name . ' ' . $last-name; // Good
+$fullName = "${firstName} ${lastName}"; // Bad
+$fullName = "{$firstName} {$lastName}"; // Good
+$fullName = $firstName . ' ' . $lastName; // Good
 ?>
 <h1><?= 'Hello ', $full-name, ', and welcome to Jane\'s Walk!' ?></h1><!-- Okay -->
 <h1><?= t('Hello %s, and welcome to Jane\'s Walk!', $full-name) ?></h1><!-- Best -->
+```
+
+### Templating
+Templating should favour ReactJS wherever possible. When templating must happen server-side, output must be sanitized (typically by `htmlspecialchars`) whenever you're returning user input.
+
+Take a compositional approach to templating - that is, don't ever write out a whole page, then start filling it up with control-flow logic (if, else, and for loops). Instead, think about how you can break apart the complex parts of your page into simple "components" that something more complicated is "composed" of. Composition is not only an excellent approach to templating, but it eases the transition immensely should your template ever be migrated to another template (like XHP or React), or simply returned as JSON.
+
+Heredoc syntax is a handy way to represent compositional templates, as it can be used similarly to how XHP templates are built.
+
+[Immutable.php](http://github.com/jkoudys/immutable.php) and its ImmArray datastructure are an excellent way to compose templates, as you can use it similarly to the datastructures in Hack, or simple javascript Arrays. It also plays nicely inside of heredoc.
+
+e.g.
+```php
+// A typical, but bad template in mixed PHP/html, using control logic
+<h3><?= $c->getCollectionName() ?></h3>
+<ul>
+  <?php foreach ($items as $item) { ?>
+  <li><a href="<?= $nh->getCollectionURL($item) ?>"><?= $item->getCollectionName() ?></a></li>
+  <?php } unset($item); ?>
+</ul>
+<?php if ($rssFeed): ?>
+<div><i class="fa fa-rss"></i></div>
+<?php endif ?>
+```
+versus:
+```php
+$name = htmlspecialchars($c->getCollectionName());
+
+// Compose our items
+$itemList = $items->map(function($item) use ($nh) {
+  $url = $nh->getCollectionURL($item);
+  $name = htmlspecialchars($item->getCollectionName());
+
+  return <<< EOT
+<a href="{$url}">
+  {$name}
+</a>
+EOT;
+});
+
+if ($rssFeed) {
+  $rss = '<div><i class="fa fa-rss"></i></div>';
+}
+
+echo <<< EOT
+<h3>{$name}</h3>
+<ul>
+  {$itemList->join('<li>', '</li>')}
+</ul>
+{$rss}
+EOT;
+```
+It's hard to show in a simplified example, but even from the composed example you can see how much safer (since the htmlspecialchars is applied) the variables are, how clean and minimal the final rendered page is, and how much more re-usable our `$itemList` is: if we wanted to use that same HTML for item lists elsewhere, that could be moved into its own file. The above could also be rewritten to render as JSON instead of HTML with minimal effort:
+
+```php
+echo json_encode([
+  'name' => $c->getCollectionName(),
+  'items' => $items->map(function($item) use ($nh) {
+    return ['name' => $item->getCollectionName, 'url' => $nh->getCollectionURL($item)];
+  }),
+  'rss' => $rssFeed
+]);
 ```
 
 ### PHPDoc
