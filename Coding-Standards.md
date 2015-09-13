@@ -73,7 +73,7 @@ echo <<< EOT
 {$rss}
 EOT;
 ```
-It's hard to show in a simplified example, but even from the composed example you can see how much safer (since the htmlspecialchars is applied) the variables are, how clean and minimal the final rendered page is, and how much more re-usable our `$itemList` is: if we wanted to use that same HTML for item lists elsewhere, that could be moved into its own file. The above could also be rewritten to render as JSON instead of HTML with minimal effort:
+It's hard to show in a simplified example (especially the sort of confusing, heavily branching, multiple levels of if/else control flow that happens in 1000+ line templates), but even from this composed example you can see some advantages. The variables are much safer (since the htmlspecialchars is applied), the actual page template itself is simple and minimal, and `$itemList` is now re-usable: if we wanted to use that same HTML for item lists elsewhere, it could be moved into its own file. The above could also be rewritten to render as JSON instead of HTML with minimal effort:
 
 ```php
 echo json_encode([
