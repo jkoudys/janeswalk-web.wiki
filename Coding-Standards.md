@@ -84,6 +84,7 @@ echo json_encode([
   'rss' => $rssFeed
 ]);
 ```
+The main disadvantage is that mixed php/html will stream the output, since you're simply doing an `echo` of everything, but heredoc/json components need to be fully rendered before they're sent back. Considering the very cacheable nature of Jane's Walk pages, this will rarely apply since most pages are served from the cache already. Eventually this approach will even render the pages faster (and appear to load smoother) than streaming it back, because the whole page layout can be built in React with static JavaScript served from the CDN, and all the server will do is build some JSON.
 
 ### PHPDoc
 
