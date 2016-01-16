@@ -135,6 +135,9 @@ Also following in concrete5's footsteps, we use the [AirBNB coding standards for
 
 For Strings longer than 80 char which are concatenated, we're already using uglifyjs for minification, which automatically changes `'foo' + 'bar'` into `'foobar'`, so there's no performance consideration here.
 
+## ES6
+ECMAScript 6 features are heavily used in conjunction with React. The follow features specifically: Destructuring, Spread, Arrow Functions, Import/Export.
+
 ### Globals
 
 The easiest violation to make, based on this being a CMS, is the implicit global variable declaration. Scripts are often included from block PHP simply to push up json to the JanesWalk object. Make sure to explicitly set this as a property of `window`.
@@ -173,6 +176,12 @@ var MyClass = React.createClass({
 ```
 
 In the above example, you'll see how this gives us a one-way data binding from the router into our class, rather than relying on a global object. The `window.JanesWalk` object exists only so that we can pass back data from a concrete5 view, but none of the React views should be aware of its existence. We may want to drop `window.JanesWalk` completely in the future, or create other views which load those data from ajax requests to service endpoints. This will all become much more important after moving to c5.7.
+
+##Flux
+Managing data flow via flux is heavily recommended as a starting point when creating multiple components for a single page to reduce complexity at the component level.
+
+##Stateless Components
+Use of stateless components has been introduced to reduce complexity of components where stateless components are generated via parents passing down properties.
 
 ## JSON
 
@@ -267,6 +276,9 @@ It's especially useful for removing absurdly redundant, meaningless semantics th
   table:extend(.table) {}
 }
 ```
+
+###Development Environment(s)
+Rapid development is done with the use of Webpack-Dev-Server allowing livereload. Individual components can be created and tested outside of the concrete/PHP environment. Even styling can be live reloaded by requiring/importing style.less files into the component .jsx file. [View repository](https://github.com/r-bansal/jw-components).
 
 ### Advantages
 
