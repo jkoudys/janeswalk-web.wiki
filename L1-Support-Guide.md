@@ -1,5 +1,5 @@
 # Roles and Responsibilities of L1 Support
-As an L1 support provider, you're the first point of contact for site users who request assistance with any part of the Jane's Walk web stack (the janeswalk.org website, the WordPress plugin, the Web service, etc.) Your role is primarily to provide direction, and a human element, since technical issues can be daunting for users if they don't know who to reach out to.
+As an L1 support provider, you're the first point of contact for site users who request assistance with any part of the Jane's Walk web offerings (the janeswalk.org website, the WordPress plugin, the Web service, etc.) Your role is primarily to provide direction, and a human element, since technical issues can be daunting for users if they don't know who to reach out to.
 
 ## Your First Reply
 When writing an initial response to anyone reaching out for assistance, if it's clearly a tech issues, cc `tech@janeswalk.org` in your reply. Support communication by L2 and L3 will be managed in this email account, which lets multiple L2s work the same issue.
