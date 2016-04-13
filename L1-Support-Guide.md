@@ -40,3 +40,8 @@ Where applicable, also include:
 * Language used for page
 * Timezone
 * A link to the exact page (e.g. the walk)
+
+# Useful Links
+Send these along when asking for certain data, as they give a clear, simple approach to get our data.
+* http://whatbrowser.org/
+* http://www.take-a-screenshot.org/
